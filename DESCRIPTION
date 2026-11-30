@@ -1,6 +1,6 @@
 Package: DISCO
 Title: DISruption in COrrelations (DISCO)
-Version: 0.0.0.9000
+Version: 1.0.0
 Authors@R:
     person("Farnaz", "Fouladi", email = "farnaz.fouladi@nih.gov",
            role = c("aut", "cre"))
