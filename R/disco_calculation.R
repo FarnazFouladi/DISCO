@@ -112,7 +112,7 @@ calculate_disco_at_threshold <- function(base, filt_threshold, adj_method,
     data.frame(
       Feature = colnames(pvals_tmp)[i],
       DISCO_score = statistic,
-      DSICO_p = stats::pcauchy(
+      DISCO_p = stats::pcauchy(
         statistic,
         location = 0,
         scale = 1,
@@ -127,15 +127,15 @@ calculate_disco_at_threshold <- function(base, filt_threshold, adj_method,
     data.frame(
       Feature = character(),
       DISCO_score = numeric(),
-      DSICO_p = numeric(),
+      DISCO_p = numeric(),
       Pairs = integer(),
       stringsAsFactors = FALSE
     ),
     disco_rows
   )
-  disco_results$DISCO_q <- stats::p.adjust(disco_results$DSICO_p, method = adj_method)
+  disco_results$DISCO_q <- stats::p.adjust(disco_results$DISCO_p, method = adj_method)
   disco_results <- disco_results[order(-disco_results$DISCO_score, disco_results$Feature),
-    c("Feature", "Pairs", "DISCO_score", "DSICO_p", "DISCO_q"), drop = FALSE]
+    c("Feature", "Pairs", "DISCO_score", "DISCO_p", "DISCO_q"), drop = FALSE]
   rownames(disco_results) <- NULL
 
   list(cor_diff = cor_diff, disco = disco_results)

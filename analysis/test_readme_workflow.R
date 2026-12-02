@@ -68,7 +68,11 @@ runner$source <- function(file, ...) {
     runner$ibd_load_count_inputs <- function(input) list(counts = counts, metadata = metadata)
 }
 run_ibd <- function() suppressWarnings(sys.source('analysis/ibd_transcriptomics/code/run_ibd_hallmark_disco.R', runner))
+previous_workers <- Sys.getenv('DISCO_WORKERS', unset = NA_character_)
+Sys.setenv(DISCO_WORKERS = '2')
 run_ibd()
+provenance_file <- file.path(output_dir, 'provenance.rds')
+stopifnot(identical(readRDS(provenance_file)$settings$workers, 1L))
 first <- read.csv(file.path(output_dir, 'all_pathway_gene_scores.csv'))
 for (comparison in c('iCD', 'cCD', 'UC')) {
   directory <- file.path(output_dir, paste0('comparison_', comparison, '_vs_control'),
@@ -77,7 +81,7 @@ for (comparison in c('iCD', 'cCD', 'UC')) {
             file.exists(file.path(directory, 'pathway_cor_diff.csv')))
   feature_scores <- read.csv(file.path(directory, 'pathway_disco.csv'))
   stopifnot(identical(names(feature_scores),
-    c('Feature', 'Pairs', 'DISCO_score', 'DSICO_p', 'DISCO_q')),
+    c('Feature', 'Pairs', 'DISCO_score', 'DISCO_p', 'DISCO_q')),
     !is.unsorted(-feature_scores$DISCO_score))
 }
 
@@ -86,7 +90,10 @@ dir.create(file.path(output_dir, 'comparison_CD_vs_control'))
 writeLines('old result', file.path(output_dir, 'comparison_CD_vs_control/stale.txt'))
 dir.create(file.path(output_dir, 'figure'))
 writeLines('old plot', file.path(output_dir, 'figure/stale.txt'))
+options(ibd.disco_workers = NULL)
 run_ibd()
+stopifnot(identical(readRDS(provenance_file)$settings$workers, 2L))
+if (is.na(previous_workers)) Sys.unsetenv('DISCO_WORKERS') else Sys.setenv(DISCO_WORKERS = previous_workers)
 stopifnot(identical(first, read.csv(file.path(output_dir, 'all_pathway_gene_scores.csv'))),
   !dir.exists(file.path(output_dir, 'comparison_CD_vs_control')),
   !dir.exists(file.path(output_dir, 'figure')),
@@ -125,7 +132,7 @@ copy_file <- function(relative) {
   dir.create(dirname(dest), recursive = TRUE, showWarnings = FALSE)
   stopifnot(file.copy(relative, dest, overwrite = TRUE))
 }
-files <- c('README.Rmd', 'analysis/render_readme.R',
+files <- c('README.Rmd', 'analysis/render_readme.R', 'analysis/disco_workers.R',
   list.files('analysis/diabetes_microbiome/code', full.names = TRUE),
   'analysis/diabetes_microbiome/results/README-results.rds',
   'analysis/diabetes_microbiome/results/taxa/disco_analysis.rds',

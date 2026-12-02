@@ -135,9 +135,20 @@ for (expr in parse(runner)) {
       identical(expr[[2]], as.name("results_dir"))) break
   eval(expr, setup)
 }
+stopifnot(identical(setup$recompute, Sys.getenv("DISCO_RECOMPUTE") != "false"))
+stopifnot(
+  identical(setup$settings$workers, setup$disco_workers()),
+  identical(setup$disco_workers("", NA_integer_), 1L),
+  identical(setup$disco_workers("", 1L), 1L),
+  identical(setup$disco_workers("", 4L), 3L),
+  identical(setup$disco_workers("", 32L), 12L),
+  identical(setup$disco_workers("2", 32L), 2L),
+  inherits(try(setup$disco_workers("0"), silent = TRUE), "try-error"),
+  inherits(try(setup$disco_workers("2.5"), silent = TRUE), "try-error")
+)
 # Snapshot of the Nielsen settings used to create this workflow; the QinJ
 # checks remain runnable after the separate Nielsen analysis is archived.
-reference_settings <- list(workers = 12L, n_resamples = 1000L, random_seed = 1L,
+reference_settings <- list(n_resamples = 1000L, random_seed = 1L,
   cooccur = 20L, adj_method = "BY", q_value = .2, global_p_cutoff = .05,
   transformation = "robust CLR; zeros remain NA")
 stopifnot(identical(setup$settings[names(reference_settings)], reference_settings),
@@ -170,13 +181,28 @@ path <- x[,1:4]; colnames(path) <- paste0("path",1:4)
 pa <- residualize_abundance(preprocess_abundance(path,g,.2)$clr,m,g)
 for (mode in c("taxa","taxa_pathways")) {
   values <- if (mode=="taxa") list(a$residuals) else list(a$residuals,pa$residuals)
+  output_dir <- tempfile(paste0("qinj-", mode))
+  input <- list(
+    data1 = lapply(values, function(z) z[g == "healthy", , drop = FALSE]),
+    data2 = lapply(values, function(z) z[g == "T2D", , drop = FALSE]),
+    source_md5 = "synthetic"
+  )
   r <- suppressMessages(DISCO::disco(
-    data1=lapply(values,function(z) z[g=="healthy",,drop=FALSE]),
-    data2=lapply(values,function(z) z[g=="T2D",,drop=FALSE]),
+    data1=input$data1, data2=input$data2,
     empirically_derive_threshold=TRUE, n_resamples=2L,workers=1L,
     random_seed=1L,cooccur=20L,q_value=.2,global_p_cutoff=.05,adj_method="BY",
-    output_dir=tempfile(paste0("qinj-",mode)),prefix="test"))
+    output_dir=output_dir,prefix="test"))
   stopifnot(r$global_test$n_valid_resamples==2L,
     all(r$cor_diff$n1 >= 20),all(r$cor_diff$n2 >= 20),all(file.exists(r$output_files)))
+  saveRDS(input, file.path(output_dir, "disco_inputs.rds"))
+  saveRDS(r, file.path(output_dir, "disco_analysis.rds"))
+  cached <- readme_cached_result(output_dir, input, recompute = FALSE)
+  stopifnot(identical(cached$disco, r$disco),
+    is.null(readme_cached_result(output_dir, input, recompute = TRUE)))
+  changed_input <- input
+  changed_input$source_md5 <- "updated"
+  stopifnot(is.null(readme_cached_result(output_dir, changed_input, recompute = FALSE)))
+  stopifnot(file.remove(r$output_files[["disco"]]),
+    is.null(readme_cached_result(output_dir, input, recompute = FALSE)))
 }
-message("QinJ real metadata, settings validation, source() startup, and both DISCO modalities passed.")
+message("QinJ metadata, startup, and cache checks passed for both DISCO modalities.")

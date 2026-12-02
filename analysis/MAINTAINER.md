@@ -29,7 +29,8 @@ Rscript analysis/render_readme.R
 Both examples write to their fixed `results/` directories. IBD input files in
 `results/inputs/` are preserved. IBD figures, sample counts, pathway counts,
 and significance percentages in the README come from the current saved results.
-The diabetes analysis recomputes its 1,000 permutations on every run.
+By default, the diabetes analysis reruns its 1,000 permutations for each fit.
+Set `DISCO_RECOMPUTE=false` to reuse matching DISCO fits with complete outputs.
 
 The user-facing README explains how to run the examples; these maintainer
 commands are kept here.

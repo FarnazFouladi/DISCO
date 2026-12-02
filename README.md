@@ -179,15 +179,15 @@ result <- disco(
 ## Outputs
 
 The feature table uses the exact headings **Feature**, **Pairs**,
-**DISCO_score**, **DSICO_p**, and **DISCO_q**. `Pairs` counts the
+**DISCO_score**, **DISCO_p**, and **DISCO_q**. `Pairs` counts the
 retained pairwise tests contributing to the Cauchy statistic
-(`DISCO_score`); `DSICO_p` is its raw p-value and `DISCO_q` is the
+(`DISCO_score`); `DISCO_p` is its raw p-value and `DISCO_q` is the
 adjusted p-value. Rows are ordered by decreasing score.
 
 | Component | Contents |
 |----|----|
 | `cor_diff` | Feature pairs (`feature_1`, `feature_2`), correlations `r1`/`r2`, counts `n1`/`n2`, and differential-correlation `p`/`q`, sorted by increasing `q`. `r1`/`n1` and `r2`/`n2` refer to group 1 and group 2, respectively. |
-| `disco` | Columns `Feature`, `Pairs`, `DISCO_score`, `DSICO_p`, and `DISCO_q`, in that order, sorted by decreasing `DISCO_score`. |
+| `disco` | Columns `Feature`, `Pairs`, `DISCO_score`, `DISCO_p`, and `DISCO_q`, in that order, sorted by decreasing `DISCO_score`. |
 | `selected_threshold` | Selected empirical threshold or supplied fixed threshold. |
 | `global_test` | Global p-value, cutoff, signal decision, permutation counts, and selected threshold. |
 | `threshold_summary` | Real/null discovery percentages, null SD, floored percentages, and ratios across thresholds. |
@@ -283,8 +283,24 @@ library(DISCO)
 ```
 
 ``` r
+disco_workers <- function(override = Sys.getenv("DISCO_WORKERS"),
+                          cores = parallel::detectCores()) {
+  if (!nzchar(override)) {
+    if (is.na(cores)) return(1L)
+    return(max(1L, min(12L, cores - 1L)))
+  }
+
+  workers <- suppressWarnings(as.integer(override))
+  if (!grepl("^[0-9]+$", override) || is.na(workers) || workers < 1L) {
+    stop("DISCO_WORKERS must be a positive integer.", call. = FALSE)
+  }
+  workers
+}
+```
+
+``` r
 settings <- list(
-  workers = 12L,
+  workers = disco_workers(),
   n_resamples = 1000L, random_seed = 1L, cooccur = 20L, adj_method = "BY",
   q_value = 0.2, global_p_cutoff = 0.05, prevalence_cutoff = 0.5,
   transformation = "robust CLR; zeros remain NA",
@@ -509,8 +525,8 @@ if (is.null(single)) {
 
 ### DISCO results
 
-Package versions: DISCO 0.0.0.9000 and curatedMetagenomicData 3.14.0.
-The saved analysis excluded **19** samples with incomplete covariates.
+Package versions: DISCO 1.0.0 and curatedMetagenomicData 3.14.0. The
+saved analysis excluded **19** samples with incomplete covariates.
 
 | control | T2D | retained_taxa |
 |--------:|----:|--------------:|
@@ -521,7 +537,7 @@ decreasing order of `DISCO_score`. “Pairs” counts the feature pairs
 contributing to each taxon’s DISCO score. These taxa show evidence of
 altered correlation patterns between controls and T2D cases.
 
-| Feature                          | Pairs | DISCO_score | DSICO_p  | DISCO_q  |
+| Feature                          | Pairs | DISCO_score | DISCO_p  | DISCO_q  |
 |:---------------------------------|------:|------------:|:---------|:---------|
 | Lachnospira eligens              |     8 |      293.90 | 1.08e-03 | 1.78e-01 |
 | Bacteroides intestinalis         |     6 |      178.70 | 1.78e-03 | 1.78e-01 |
@@ -681,7 +697,7 @@ if (is.null(two)) {
 using the same columns and ordering as the one-modality analysis. Here,
 “Pairs” counts contributing taxon–pathway pairs.
 
-| Feature                         | Pairs | DISCO_score | DSICO_p  | DISCO_q  |
+| Feature                         | Pairs | DISCO_score | DISCO_p  | DISCO_q  |
 |:--------------------------------|------:|------------:|:---------|:---------|
 | Bilophila wadsworthia           |    40 |      342.20 | 9.30e-04 | 1.21e-01 |
 | Collinsella aerofaciens         |    43 |      216.50 | 1.47e-03 | 1.21e-01 |
@@ -803,8 +819,17 @@ Rscript analysis/diabetes_microbiome/code/plot_qinj_disco_heatmap.R
 
 The analysis uses `library(DISCO)` and saves results in
 `analysis/diabetes_microbiome/results/`. Adjust `settings` in the
-analysis script as needed. Each run replaces the previous results. Each
+analysis script as needed. The runner recomputes both DISCO fits by
+default. Set `DISCO_RECOMPUTE=false` before running the analysis command
+to reuse a fit when its inputs, settings, and source hashes match and
+its output files exist. Data retrieval and preprocessing still run. Each
 script also supports `source()` with its full path.
+
+By default, QinJ uses one fewer worker than the number of detected
+logical cores, with a minimum of one and a maximum of 12. It uses one
+worker if R cannot detect the core count. Set `DISCO_WORKERS` to a
+positive integer to specify the worker count for your machine or job
+allocation.
 
 ## Transcriptomics example: gene correlations within IBD Hallmark pathways
 
@@ -1055,8 +1080,7 @@ options(
   ibd.msigdb_subcollection = NULL,
   ibd.min_pathway_genes = 50L,
   ibd.pathway_names = NULL,
-  ibd.pathway_preprocess_only = FALSE,
-  ibd.disco_workers = 1L
+  ibd.pathway_preprocess_only = FALSE
 )
 source("analysis/ibd_transcriptomics/code/audit_ibd_annotation_redundancy.R")
 source("analysis/ibd_transcriptomics/code/run_ibd_hallmark_disco.R")
@@ -1068,8 +1092,10 @@ The runner replaces the previous results in
 matrices, gene eligibility audits, DISCO tables, sample counts, and
 provenance. To try just one pathway, set
 `ibd.pathway_names = "HALLMARK_TNFA_SIGNALING_VIA_NFKB"` in the options
-above. Fixed-threshold mode skips permutations, so `ibd.disco_workers`
-has no effect.
+above. For empirical runs, IBD uses the same automatic worker count and
+`DISCO_WORKERS` override as QinJ. An explicit
+`options(ibd.disco_workers = 2L)` takes precedence for IBD. This example
+uses a fixed threshold and skips permutations.
 
 **Step 6.** Generate the bar plot with
 `plot_ibd_hallmark_significance.R`:

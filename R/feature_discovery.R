@@ -2,7 +2,7 @@
 null_feature_indicators <- function(result, feature_names, q_value) {
   scores <- result$disco
   index <- match(feature_names, scores$Feature)
-  tested <- is.finite(scores$DSICO_p[index]) & is.finite(scores$DISCO_q[index])
+  tested <- is.finite(scores$DISCO_p[index]) & is.finite(scores$DISCO_q[index])
   list(tested = tested, discovered = tested & scores$DISCO_q[index] < q_value)
 }
 
@@ -17,17 +17,17 @@ build_feature_null_summary <- function(real_results, null_discoveries,
   rows <- lapply(seq_along(filter_thresholds), function(i) {
     scores <- real_results[[i]]$disco
     scores <- scores[
-      is.finite(scores$DSICO_p) & scores$DSICO_p >= 0 & scores$DSICO_p <= 1 &
+      is.finite(scores$DISCO_p) & scores$DISCO_p >= 0 & scores$DISCO_p <= 1 &
         is.finite(scores$DISCO_q), , drop = FALSE
     ]
     index <- match(scores$Feature, rownames(null_discoveries))
     data.frame(
       filter_threshold = rep(filter_thresholds[[i]], nrow(scores)),
       Feature = scores$Feature,
-      real_disco_p = scores$DSICO_p,
+      real_disco_p = scores$DISCO_p,
       real_disco_q = scores$DISCO_q,
       real_significant = scores$DISCO_q < q_value,
-      neg_log10_real_disco_p = -log10(pmax(scores$DSICO_p, 1e-8)),
+      neg_log10_real_disco_p = -log10(pmax(scores$DISCO_p, 1e-8)),
       n_null_tested = null_tested[index, i],
       n_null_discoveries = null_discoveries[index, i],
       n_resamples = rep(n_resamples, nrow(scores)),

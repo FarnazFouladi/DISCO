@@ -55,7 +55,7 @@
 #'   not depend on worker count. Workers are stopped on completion or error.
 #'
 #' @return The `disco` table contains `Feature`, `Pairs`, `DISCO_score`,
-#'   `DSICO_p`, and `DISCO_q`, ordered by decreasing `DISCO_score`. The
+#'   `DISCO_p`, and `DISCO_q`, ordered by decreasing `DISCO_score`. The
 #'   `cor_diff` table identifies pairs using `feature_1` and `feature_2`.
 #'   Tabular files are exported as CSV (`.csv`) files.
 #'   A list containing `cor_diff`, `disco`, `selected_threshold`,

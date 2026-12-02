@@ -110,7 +110,7 @@ testthat::test_that("no eligible pairs return stable empty result schemas", {
   testthat::expect_equal(nrow(result$cor_diff), 0)
   testthat::expect_identical(
     names(result$disco),
-    c("Feature", "Pairs", "DISCO_score", "DSICO_p", "DISCO_q")
+    c("Feature", "Pairs", "DISCO_score", "DISCO_p", "DISCO_q")
   )
   testthat::expect_equal(nrow(result$disco), 0)
 })

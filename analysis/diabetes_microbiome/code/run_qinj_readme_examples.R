@@ -3,7 +3,7 @@
 # Or in R: source("/path/to/DISCO/analysis/diabetes_microbiome/code/run_qinj_readme_examples.R")
 # Both modalities use separate healthy/T2D gender/BMI models after robust CLR; zeros remain NA.
 # Both analyses use the installed DISCO package, loaded with library(DISCO).
-# Each run recomputes both examples and replaces the previous results.
+# Both examples are recomputed by default. Set DISCO_RECOMPUTE=false to reuse matching results.
 
 script_file <- local({
   files <- as.character(unlist(lapply(sys.frames(), function(frame) frame$ofile),
@@ -27,11 +27,12 @@ library(DISCO)
 ## ---- internal-readme-startup ----
 source(file.path(repo_dir, "analysis", "check_disco_installation.R"))
 check_disco_installation()
-recompute <- TRUE
+source(file.path(repo_dir, "analysis", "disco_workers.R"), local = TRUE)
+recompute <- !identical(Sys.getenv("DISCO_RECOMPUTE"), "false")
 
 ## ---- readme-settings ----
 settings <- list(
-  workers = 12L,
+  workers = disco_workers(),
   n_resamples = 1000L, random_seed = 1L, cooccur = 20L, adj_method = "BY",
   q_value = 0.2, global_p_cutoff = 0.05, prevalence_cutoff = 0.5,
   transformation = "robust CLR; zeros remain NA",
@@ -162,7 +163,7 @@ summarize_example <- function(result, group, taxa, n_pathways = NA_integer_) {
     global_test = result$global_test,
     selected_threshold = result$selected_threshold,
     significant_taxa = sum(result$disco$DISCO_q < settings$q_value, na.rm = TRUE),
-    top_taxa = utils::head(scores[, c("Feature", "Pairs", "DISCO_score", "DSICO_p", "DISCO_q")], 10L)
+    top_taxa = utils::head(scores[, c("Feature", "Pairs", "DISCO_score", "DISCO_p", "DISCO_q")], 10L)
   )
 }
 bundle <- list(

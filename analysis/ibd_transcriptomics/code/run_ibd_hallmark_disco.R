@@ -1,7 +1,7 @@
 # Rscript analysis/ibd_transcriptomics/code/run_ibd_hallmark_disco.R
 # options(ibd.pathway_preprocess_only=TRUE) validates all inputs without DISCO.
 # options(ibd.pathway_names="HALLMARK_TNFA_SIGNALING_VIA_NFKB") runs one pathway.
-# options(ibd.disco_workers=6L) sets permutation workers (default 6).
+# Set DISCO_WORKERS for permutation workers, or set options(ibd.disco_workers=6L) in R.
 # Default: saved Hallmark membership; no pathway-size restriction.
 # Reactome: options(ibd.msigdb_collection="C2", ibd.msigdb_subcollection="CP:REACTOME",
 #                   ibd.min_pathway_genes=50L)
@@ -32,8 +32,9 @@ root <- dirname(dirname(script))
 for (p in c("DISCO", "recount3", "edgeR", "limma"))
   if (!requireNamespace(p, quietly = TRUE)) stop("Required package: ", p)
 library(DISCO)
-helpers <- file.path(dirname(script), c("ibd_hallmark_disco_helpers.R", "ibd_pathway_file_helpers.R",
-                                      "ibd_result_files.R"))
+helpers <- c(file.path(dirname(root), "disco_workers.R"),
+  file.path(dirname(script), c("ibd_hallmark_disco_helpers.R", "ibd_pathway_file_helpers.R",
+                              "ibd_result_files.R")))
 for (helper in helpers) source(helper)
 input <- getOption("ibd.exploration_dir", file.path(root, "results", "inputs"))
 reference <- getOption("ibd.pathway_reference", file.path(root, "results", "inputs", "reference"))
@@ -68,8 +69,10 @@ hashes <- tools::md5sum(files)
 database_label <- if (collection == "H") "Hallmark" else paste(c(collection, subcollection), collapse = ":")
 prefix <- if (collection == "H" && is.null(subcollection)) "hallmark" else
   tolower(gsub("[^A-Za-z0-9]+", "_", paste(c(collection, subcollection), collapse = "_")))
+workers <- getOption("ibd.disco_workers")
+if (is.null(workers)) workers <- disco_workers()
 settings <- list(cooccur = 20L, q_value = 0.05, empirical = FALSE, filter_threshold = 1,
-  n_resamples = 100L, seed = 2026L, workers = getOption("ibd.disco_workers", 6L),
+  n_resamples = 100L, seed = 2026L, workers = workers,
   preprocess_only = isTRUE(getOption("ibd.pathway_preprocess_only", FALSE)),
   comparisons = comparisons, batch = NULL, covariates = c("age_at_diagnosis", "sex"),
   preprocessing_mode = preprocessing_mode,

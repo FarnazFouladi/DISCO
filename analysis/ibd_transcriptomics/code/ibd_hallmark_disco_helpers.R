@@ -322,7 +322,7 @@ ibd_run_pathway_panel <- function(prepared, audit, comparison, pathway, settings
   score$n_partner_tests <- NA_integer_
   if (!is.null(result)) {
     idx <- match(score$gene_id, result$disco$Feature)
-    score$p <- result$disco$DSICO_p[idx]
+    score$p <- result$disco$DISCO_p[idx]
     score$q_within_pathway <- result$disco$DISCO_q[idx]
     score$n_partner_tests <- result$disco$Pairs[idx]
     score$reason[score$reason == "eligible"] <- ifelse(

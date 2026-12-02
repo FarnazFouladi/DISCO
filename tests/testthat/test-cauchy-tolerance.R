@@ -51,5 +51,5 @@ testthat::test_that("disco uses the fixed Cauchy boundary", {
     1 / tan(pi * 1e-8),
     lower.tail = FALSE
   )
-  testthat::expect_equal(result$disco$DSICO_p, rep(expected_p, 2L))
+  testthat::expect_equal(result$disco$DISCO_p, rep(expected_p, 2L))
 })

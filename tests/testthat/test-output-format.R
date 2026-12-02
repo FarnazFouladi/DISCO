@@ -5,13 +5,13 @@ testthat::test_that("presentation changes preserve the previous numerical result
   testthat::expect_null(result$global_test)
   testthat::expect_identical(result$selected_threshold, 1)
   testthat::expect_identical(names(result$disco),
-    c("Feature", "Pairs", "DISCO_score", "DSICO_p", "DISCO_q"))
+    c("Feature", "Pairs", "DISCO_score", "DISCO_p", "DISCO_q"))
   testthat::expect_false(is.unsorted(-result$disco$DISCO_score))
   before <- reference$expected$disco
   index <- match(result$disco$Feature, before$species)
   testthat::expect_equal(result$disco$Pairs, before$num_corr[index])
   testthat::expect_equal(result$disco$DISCO_score, before$t[index], tolerance = 1e-14)
-  testthat::expect_equal(result$disco$DSICO_p, before$p[index], tolerance = 1e-14)
+  testthat::expect_equal(result$disco$DISCO_p, before$p[index], tolerance = 1e-14)
   testthat::expect_equal(result$disco$DISCO_q, before$q[index], tolerance = 1e-14)
   expected_pairs <- reference$expected$cor_diff
   names(expected_pairs)[1:2] <- c("feature_1", "feature_2")

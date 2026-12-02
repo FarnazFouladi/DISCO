@@ -147,7 +147,8 @@ residualize_abundance <- function(clr, metadata, group) {
 # Track example scripts and the installed package actually used for analysis.
 # Relative keys keep provenance independent of checkout/library locations.
 readme_source_hashes <- function(repo_dir) {
-  paths <- c("analysis/diabetes_microbiome/code/run_qinj_readme_examples.R",
+  paths <- c("analysis/disco_workers.R",
+             "analysis/diabetes_microbiome/code/run_qinj_readme_examples.R",
              "analysis/diabetes_microbiome/code/qinj_readme_preprocessing.R")
   example_hashes <- stats::setNames(
     unname(tools::md5sum(file.path(repo_dir, paths))), paths)
@@ -165,8 +166,22 @@ readme_cached_result <- function(output_dir, input, recompute) {
   input_file <- file.path(output_dir, "disco_inputs.rds")
   if (recompute || !file.exists(result_file) || !file.exists(input_file) ||
       !identical(readRDS(input_file), input)) return(NULL)
-  result <- readRDS(result_file)
+  result <- read_qinj_disco_result(result_file)
   if (!all(file.exists(result$output_files))) return(NULL)
   message("Reusing matching results: ", output_dir)
+  result
+}
+
+normalize_qinj_disco_scores <- function(scores) {
+  # Accept the raw p-value column from earlier saved analyses.
+  if (!"DISCO_p" %in% names(scores) && "DSICO_p" %in% names(scores)) {
+    names(scores)[names(scores) == "DSICO_p"] <- "DISCO_p"
+  }
+  scores
+}
+
+read_qinj_disco_result <- function(path) {
+  result <- readRDS(path)
+  result$disco <- normalize_qinj_disco_scores(result$disco)
   result
 }

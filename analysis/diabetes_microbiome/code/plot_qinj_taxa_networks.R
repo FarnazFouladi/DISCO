@@ -25,6 +25,7 @@ script_file <- local({
   stop("Use Rscript or source() with the full path to this script.")
 })
 analysis_dir <- dirname(script_file)
+source(file.path(analysis_dir, "qinj_readme_preprocessing.R"), local = TRUE)
 sourced <- any(vapply(sys.frames(), function(frame) {
   !is.null(frame$ofile) && identical(basename(frame$ofile), "plot_qinj_taxa_networks.R")
 }, logical(1)))
@@ -45,7 +46,7 @@ output_dir <- if (length(args) >= 2L) args[[2L]] else file.path(
   dirname(analysis_dir), "results", "taxa_networks"
 )
 if (!requireNamespace("ggplot2", quietly = TRUE)) stop("Install ggplot2 first.")
-result <- readRDS(file.path(input_dir, "disco_analysis.rds"))
+result <- read_qinj_disco_result(file.path(input_dir, "disco_analysis.rds"))
 q_cutoff <- if (length(args) >= 3L) {
   suppressWarnings(as.numeric(args[[3L]]))
 } else {
@@ -53,15 +54,15 @@ q_cutoff <- if (length(args) >= 3L) {
 }
 if (!is.numeric(q_cutoff) || length(q_cutoff) != 1L || !is.finite(q_cutoff) ||
     q_cutoff <= 0 || q_cutoff >= 1) stop("q_cutoff must be between 0 and 1.")
-if (!all(c("Feature", "DSICO_p", "DISCO_q") %in% names(result$disco)) ||
+if (!all(c("Feature", "DISCO_p", "DISCO_q") %in% names(result$disco)) ||
     !all(c("feature_1", "feature_2", "r1", "r2", "p", "q") %in% names(result$cor_diff))) {
   stop("Input must contain DISCO feature scores and a pairwise cor_diff table.")
 }
 # This script expects the saved QinJ taxa-only analysis: r1 is control,
 # r2 is T2D, as defined by run_qinj_readme_examples.R.
 scores <- result$disco
-scores <- scores[is.finite(scores$DSICO_p) & is.finite(scores$DISCO_q) & scores$DISCO_q < q_cutoff, ]
-scores <- scores[order(scores$DISCO_q, scores$DSICO_p, scores$Feature), , drop = FALSE]
+scores <- scores[is.finite(scores$DISCO_p) & is.finite(scores$DISCO_q) & scores$DISCO_q < q_cutoff, ]
+scores <- scores[order(scores$DISCO_q, scores$DISCO_p, scores$Feature), , drop = FALSE]
 if (nrow(scores) < top_n) stop("Requested ", top_n, " taxa, but only ", nrow(scores),
   " have DISCO q < ", q_cutoff, ". Reduce top_n or change q_cutoff.")
 top <- head(scores, top_n)

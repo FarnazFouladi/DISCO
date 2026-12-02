@@ -1,7 +1,7 @@
 testthat::test_that("null discoveries match feature names and the chosen q cutoff", {
   result <- list(disco = data.frame(
     Feature = c("c", "b", "a", "d"),
-    DSICO_p = c(0.01, 0.02, NA, 0.01), DISCO_q = c(0.09, 0.1, 0.01, NA)
+    DISCO_p = c(0.01, 0.02, NA, 0.01), DISCO_q = c(0.09, 0.1, 0.01, NA)
   ))
   flags <- null_feature_indicators(result, c("a", "b", "c", "d", "absent"), 0.1)
   testthat::expect_identical(flags$tested, c(FALSE, TRUE, TRUE, FALSE, FALSE))
@@ -15,8 +15,8 @@ testthat::test_that("null discoveries match feature names and the chosen q cutof
 
 testthat::test_that("feature summaries retain p-values and use all permutations", {
   results <- list(
-    list(disco = data.frame(Feature = c("b", "a"), DSICO_p = c(0, 0.05), DISCO_q = c(0.05, 0.1))),
-    list(disco = data.frame(Feature = c("a", "b"), DSICO_p = c(0.1, 0.2), DISCO_q = c(0.1, 0.3)))
+    list(disco = data.frame(Feature = c("b", "a"), DISCO_p = c(0, 0.05), DISCO_q = c(0.05, 0.1))),
+    list(disco = data.frame(Feature = c("a", "b"), DISCO_p = c(0.1, 0.2), DISCO_q = c(0.1, 0.3)))
   )
   discoveries <- matrix(c(0L, 20L, 10L, 0L), nrow = 2,
                         dimnames = list(c("a", "b"), NULL))
@@ -41,7 +41,7 @@ testthat::test_that("feature summaries retain p-values and use all permutations"
 })
 
 testthat::test_that("empty threshold panels report zero significant features", {
-  empty <- list(disco = data.frame(Feature = character(), DSICO_p = numeric(), DISCO_q = numeric()))
+  empty <- list(disco = data.frame(Feature = character(), DISCO_p = numeric(), DISCO_q = numeric()))
   counts <- matrix(0L, nrow = 1, ncol = 1, dimnames = list("a", NULL))
   summary <- build_feature_null_summary(list(empty), counts, counts, 0.05, 0.2, 100)
   testthat::expect_true("q_less_than_0.2" %in% names(summary))

@@ -77,7 +77,7 @@ testthat::test_that("global test handles unevaluable thresholds consistently", {
 
 testthat::test_that("both discovery percentages are floored only for the ratio", {
   make_result <- function(q) {
-    list(disco = data.frame(DSICO_p = rep(0.5, length(q)), DISCO_q = q))
+    list(disco = data.frame(DISCO_p = rep(0.5, length(q)), DISCO_q = q))
   }
   summary <- build_threshold_summary(
     real_results = list(make_result(c(0.5, 0.5)), make_result(c(0.1, 0.5))),

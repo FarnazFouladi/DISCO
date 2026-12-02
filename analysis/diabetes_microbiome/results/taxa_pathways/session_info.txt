@@ -1,6 +1,6 @@
 R version 4.4.1 (2024-06-14)
 Platform: aarch64-apple-darwin20
-Running under: macOS 26.7.1
+Running under: macOS 26.7.3
 
 Matrix products: default
 BLAS:   /Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/lib/libRblas.0.dylib 
@@ -24,7 +24,7 @@ other attached packages:
  [9] GenomeInfoDb_1.42.3             IRanges_2.40.1                 
 [11] S4Vectors_0.44.0                BiocGenerics_0.52.0            
 [13] MatrixGenerics_1.18.1           matrixStats_1.5.0              
-[15] DISCO_0.0.0.9000               
+[15] DISCO_1.0.0                    
 
 loaded via a namespace (and not attached):
   [1] splines_4.4.1               filelock_1.0.3             

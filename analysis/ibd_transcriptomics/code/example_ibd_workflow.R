@@ -20,8 +20,7 @@ options(
   ibd.msigdb_subcollection = NULL,
   ibd.min_pathway_genes = 50L,
   ibd.pathway_names = NULL,
-  ibd.pathway_preprocess_only = FALSE,
-  ibd.disco_workers = 1L
+  ibd.pathway_preprocess_only = FALSE
 )
 source("analysis/ibd_transcriptomics/code/audit_ibd_annotation_redundancy.R")
 source("analysis/ibd_transcriptomics/code/run_ibd_hallmark_disco.R")

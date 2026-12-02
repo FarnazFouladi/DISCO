@@ -148,7 +148,7 @@ permute_null_groups <- function(pooled, assignment = draw_null_assignment(pooled
 # Percentage of tested modality-1 features declared significant
 disco_discovery_percentage <- function(result, q_value) {
   scores <- result$disco
-  tested <- !is.na(scores$DSICO_p) & !is.na(scores$DISCO_q)
+  tested <- !is.na(scores$DISCO_p) & !is.na(scores$DISCO_q)
   n_tested <- sum(tested)
   n_significant <- sum(tested & scores$DISCO_q < q_value)
 
