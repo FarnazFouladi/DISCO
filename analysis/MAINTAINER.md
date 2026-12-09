@@ -12,15 +12,14 @@ The workflow loads the installed package through `library(DISCO)`. Updating the
 repository alone does not update that installation. A short output-format check
 now stops an incompatible installation before downloads or permutations begin.
 
-To rerun both analyses, replace their previous results, regenerate the plots,
-and render the README:
+Rerun both analyses and refresh their saved outputs with this command.
 
 ```sh
 Rscript analysis/rebuild_readme.R
 ```
 
-To refresh the plots and render the README using the current saved results,
-without rerunning DISCO:
+Run this separate command to refresh the README figures and render `README.md`
+from the saved results. You can run it on its own whenever the results are ready.
 
 ```sh
 Rscript analysis/render_readme.R

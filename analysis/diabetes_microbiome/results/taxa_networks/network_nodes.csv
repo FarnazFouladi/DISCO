@@ -1,47 +1,47 @@
 "Feature","x","y","role","label","fontface"
-"[Ruminococcus] gnavus",-0.525910203134168,0.927180963887456,"Partner taxon","[Ruminococcus] gnavus","plain"
-"[Ruminococcus] torques",-0.938152192146486,-0.0692396788861321,"Partner taxon","[Ruminococcus]
+"[Ruminococcus] gnavus",-0.66232225272416,0.898495951709465,"Partner taxon","[Ruminococcus] gnavus","plain"
+"[Ruminococcus] torques",-0.824530479634972,-0.314425779725939,"Partner taxon","[Ruminococcus]
 torques","plain"
-"Agathobaculum butyriciproducens",-0.21899013146512,0.310504738426164,"Top 10 DISCO taxon","Agathobaculum
+"Agathobaculum butyriciproducens",-0.215717980666725,0.346541169880431,"Top 10 DISCO taxon","Agathobaculum
 butyriciproducens","bold"
-"Alistipes putredinis",0.59857982347423,0.688581052289196,"Partner taxon","Alistipes putredinis","plain"
-"Alistipes shahii",-0.766052356503969,0.0629039503004574,"Top 10 DISCO taxon","Alistipes shahii","bold"
-"Anaerostipes hadrus",-0.812776908337419,0.452484726957501,"Top 10 DISCO taxon","Anaerostipes hadrus","bold"
-"Bacteroides caccae",0.198961407617492,-0.0751952987753528,"Partner taxon","Bacteroides caccae","plain"
-"Bacteroides intestinalis",0.655694067519706,-0.578276693697659,"Top 10 DISCO taxon","Bacteroides
+"Alistipes putredinis",0.603896775374503,0.681894504529708,"Partner taxon","Alistipes putredinis","plain"
+"Alistipes shahii",-0.745498975972536,0.00200882376279798,"Top 10 DISCO taxon","Alistipes shahii","bold"
+"Anaerostipes hadrus",-0.814168987414471,0.383573394398913,"Top 10 DISCO taxon","Anaerostipes hadrus","bold"
+"Bacteroides caccae",0.296694375819966,0.0840665807541421,"Partner taxon","Bacteroides caccae","plain"
+"Bacteroides intestinalis",0.6565737233782,-0.577797870586285,"Top 10 DISCO taxon","Bacteroides
 intestinalis","bold"
-"Bacteroides ovatus",0.343635912075844,0.409455080602643,"Partner taxon","Bacteroides ovatus","plain"
-"Bacteroides thetaiotaomicron",0.29967259113315,0.0904561393320322,"Partner taxon","Bacteroides
+"Bacteroides ovatus",0.291345467244831,0.557215425568092,"Partner taxon","Bacteroides ovatus","plain"
+"Bacteroides thetaiotaomicron",0.193872759748964,-0.0738919597076021,"Partner taxon","Bacteroides
 thetaiotaomicron","plain"
-"Bacteroides uniformis",0.167599554393156,0.264686475538112,"Top 10 DISCO taxon","Bacteroides uniformis","bold"
-"Bifidobacterium longum",0.856836013155791,-0.812204844298352,"Top 10 DISCO taxon","Bifidobacterium
+"Bacteroides uniformis",0.16946999698962,0.271903014249604,"Top 10 DISCO taxon","Bacteroides uniformis","bold"
+"Bifidobacterium longum",0.857550215053409,-0.812104764000104,"Top 10 DISCO taxon","Bifidobacterium
 longum","bold"
-"Bilophila wadsworthia",0.409662814183018,0.643868117122672,"Top 10 DISCO taxon","Bilophila wadsworthia","bold"
-"Blautia obeum",-0.500688961179613,0.149718777623088,"Partner taxon","Blautia obeum","plain"
-"Blautia wexlerae",-0.633072870955193,0.931731476411581,"Partner taxon","Blautia wexlerae","plain"
-"Butyricimonas virosa",0.286152276738669,0.554819067892032,"Partner taxon","Butyricimonas virosa","plain"
-"Collinsella aerofaciens",-0.0284195526826216,0.188573006511856,"Top 10 DISCO taxon","Collinsella
+"Bilophila wadsworthia",0.414650838252322,0.643308367254306,"Top 10 DISCO taxon","Bilophila wadsworthia","bold"
+"Blautia obeum",-0.484615125020128,0.130801120941072,"Partner taxon","Blautia obeum","plain"
+"Blautia wexlerae",-0.703804663052888,0.707189214983482,"Partner taxon","Blautia wexlerae","plain"
+"Butyricimonas virosa",0.347187085661552,0.408201979083194,"Partner taxon","Butyricimonas virosa","plain"
+"Collinsella aerofaciens",-0.0292592080151327,0.200866124232732,"Top 10 DISCO taxon","Collinsella
 aerofaciens","bold"
 "Coprococcus comes",1,-1,"Partner taxon","Coprococcus comes","plain"
-"Dorea formicigenerans",-0.860152094222161,-0.237865229742629,"Partner taxon","Dorea formicigenerans","plain"
-"Flavonifractor plautii",0.141421984069981,0.576700680132111,"Partner taxon","Flavonifractor
+"Dorea formicigenerans",-0.910656693501116,-0.160411911163416,"Partner taxon","Dorea formicigenerans","plain"
+"Flavonifractor plautii",0.148498684834176,0.585242649223923,"Partner taxon","Flavonifractor
 plautii","plain"
-"Fusicatenibacter saccharivorans",-0.685324067372924,0.750695015002755,"Partner taxon","Fusicatenibacter
+"Fusicatenibacter saccharivorans",-0.557391258927209,0.921820329842212,"Partner taxon","Fusicatenibacter
 saccharivorans","plain"
-"Lachnospira eligens",-0.54374845458356,0.603773434497143,"Top 10 DISCO taxon","Lachnospira eligens","bold"
-"Odoribacter splanchnicus",0.562815691088786,0.891326907311264,"Partner taxon","Odoribacter
+"Lachnospira eligens",-0.555156791416767,0.586442373362366,"Top 10 DISCO taxon","Lachnospira eligens","bold"
+"Odoribacter splanchnicus",0.570196499680014,0.887769751547245,"Partner taxon","Odoribacter
 splanchnicus","plain"
-"Oscillibacter sp. 57_20",-0.972816823762528,0.647686290636363,"Partner taxon","Oscillibacter sp.
+"Oscillibacter sp. 57_20",-1,0.327383213868924,"Partner taxon","Oscillibacter sp.
 57_20","plain"
-"Parabacteroides distasonis",-0.0372921620538218,0.370074124284709,"Partner taxon","Parabacteroides
+"Parabacteroides distasonis",-0.0327472941506076,0.383095658015072,"Partner taxon","Parabacteroides
 distasonis","plain"
-"Parabacteroides merdae",0.066372711239074,0.0578608134220324,"Partner taxon","Parabacteroides
+"Parabacteroides merdae",0.0633482456761327,0.0639324251674644,"Partner taxon","Parabacteroides
 merdae","plain"
-"Parasutterella excrementihominis",-1,0.429674610955128,"Partner taxon","Parasutterella
+"Parasutterella excrementihominis",-0.983064626792504,0.550843437195694,"Partner taxon","Parasutterella
 excrementihominis","plain"
-"Prevotella copri",0.426655546970378,-0.188486411476207,"Top 10 DISCO taxon","Prevotella copri","bold"
-"Roseburia faecis",-0.296748925192819,0.068134070577992,"Partner taxon","Roseburia faecis","plain"
-"Ruthenibacterium lactatiformans",0.46846912718563,1,"Partner taxon","Ruthenibacterium
+"Prevotella copri",0.427904901868407,-0.185719050410147,"Top 10 DISCO taxon","Prevotella copri","bold"
+"Roseburia faecis",-0.275062882093162,0.595591018972349,"Partner taxon","Roseburia faecis","plain"
+"Ruthenibacterium lactatiformans",0.476434074500627,1,"Partner taxon","Ruthenibacterium
 lactatiformans","plain"
-"Streptococcus salivarius",0.715732665535583,-0.861477531451831,"Partner taxon","Streptococcus
+"Streptococcus salivarius",0.716022541657263,-0.86353790275667,"Partner taxon","Streptococcus
 salivarius","plain"

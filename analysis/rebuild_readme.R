@@ -1,5 +1,6 @@
-# Maintainer command: rerun both examples, replace their outputs, and render README.md.
+# Maintainer command: rerun both examples and refresh their saved outputs.
 # Run from the repository root: Rscript analysis/rebuild_readme.R
+# Render the saved results separately with Rscript analysis/render_readme.R.
 if (!file.exists("DESCRIPTION") || !dir.exists("analysis"))
   stop("Run this script from the DISCO repository root.")
 
@@ -9,8 +10,7 @@ check_disco_installation()
 scripts <- c(
   "analysis/ibd_transcriptomics/code/fetch_srp042228_counts.R",
   "analysis/diabetes_microbiome/code/run_qinj_readme_examples.R",
-  "analysis/ibd_transcriptomics/code/example_ibd_workflow.R",
-  "analysis/render_readme.R"
+  "analysis/ibd_transcriptomics/code/example_ibd_workflow.R"
 )
 for (script in scripts) {
   message("Running ", script)

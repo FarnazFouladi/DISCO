@@ -76,8 +76,12 @@ not depend on worker count. Workers are stopped on completion or error.}
 }
 \value{
 The \code{disco} table contains \code{Feature}, \code{Pairs}, \code{DISCO_score},
-\code{DISCO_p}, and \code{DISCO_q}, ordered by decreasing \code{DISCO_score}. The
-\code{cor_diff} table identifies pairs using \code{feature_1} and \code{feature_2}.
+\code{DISCO_p}, and \code{DISCO_q}, ordered by decreasing \code{DISCO_score}.
+Empirical mode appends \code{null_discovery_percentage}, the percentage of
+all requested permutations with feature q < \code{q_value} at the selected
+threshold. Untested permutations count toward the denominator.
+This diagnostic column is omitted in fixed mode. The \code{cor_diff} table
+identifies pairs using \code{feature_1} and \code{feature_2}.
 Tabular files are exported as CSV (\code{.csv}) files.
 A list containing \code{cor_diff}, \code{disco}, \code{selected_threshold},
 \code{threshold_summary}, \code{global_test}, \code{discovery_plot}, \code{ratio_plot},

@@ -475,6 +475,9 @@ run_empirical_disco <- function(data1, data2, cooccur, filter_thresholds,
     threshold_summary$filter_threshold == selected_threshold
   selected_index <- match(selected_threshold, filter_thresholds)
   selected_result <- real_results[[selected_index]]
+  feature_index <- match(selected_result$disco$Feature, feature_names)
+  selected_result$disco$null_discovery_percentage <-
+    100 * null_discoveries[feature_index, selected_index] / n_resamples
   # Only the selected real-data threshold needs a pairwise output table.
   selected_pvals <- filter_correlation_tests(
     real_base$correlation_tests, filt_threshold = selected_threshold

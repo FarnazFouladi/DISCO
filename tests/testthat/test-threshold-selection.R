@@ -219,7 +219,8 @@ testthat::test_that("disco empirically selects a threshold and returns plots", {
     adj_method = "BY", output_dir = tempfile("disco-fallback-reference-"),
     prefix = "reference"
   )
-  testthat::expect_equal(result$disco, fixed$disco)
+  testthat::expect_named(result$disco, c(names(fixed$disco), "null_discovery_percentage"))
+  testthat::expect_equal(result$disco[names(fixed$disco)], fixed$disco)
   testthat::expect_equal(result$cor_diff, fixed$cor_diff)
   testthat::expect_false(is.unsorted(result$cor_diff$q))
   testthat::expect_equal(
@@ -262,6 +263,17 @@ testthat::test_that("disco empirically selects a threshold and returns plots", {
   )
   saved_global <- utils::read.csv(signal_result$output_files[["global_test"]])
   testthat::expect_equal(saved_global, signal_result$global_test)
+
+  for (empirical in list(result, signal_result)) {
+    null <- empirical$feature_null_summary
+    selected_null <- null[null$filter_threshold == empirical$selected_threshold, ]
+    i <- match(empirical$disco$Feature, selected_null$Feature)
+    testthat::expect_false(anyNA(i))
+    testthat::expect_equal(empirical$disco$null_discovery_percentage,
+      selected_null$null_discovery_percentage[i])
+    saved_disco <- utils::read.csv(empirical$output_files[["disco"]])
+    testthat::expect_equal(saved_disco, empirical$disco)
+  }
 })
 
 testthat::test_that("two-modality permutations preserve partial sample overlap", {

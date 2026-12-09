@@ -178,16 +178,21 @@ result <- disco(
 
 ## Outputs
 
-The feature table uses the exact headings **Feature**, **Pairs**,
-**DISCO_score**, **DISCO_p**, and **DISCO_q**. `Pairs` counts the
-retained pairwise tests contributing to the Cauchy statistic
-(`DISCO_score`); `DISCO_p` is its raw p-value and `DISCO_q` is the
-adjusted p-value. Rows are ordered by decreasing score.
+The feature table starts with **Feature**, **Pairs**, **DISCO_score**,
+**DISCO_p**, and **DISCO_q**. `Pairs` counts the retained pairwise tests
+contributing to the Cauchy statistic (`DISCO_score`); `DISCO_p` is its
+raw p-value and `DISCO_q` is the adjusted p-value. Rows are ordered by
+decreasing score. In empirical mode, the table and its CSV append
+`null_discovery_percentage` at the selected threshold. It reports the
+percentage of **all requested permutations** in which the feature met
+`DISCO_q < q_value`. For example, five discoveries in 1,000 permutations
+give 0.5%. `DISCO_q` remains the significance criterion. Fixed-threshold
+runs omit the null diagnostic column.
 
 | Component | Contents |
 |----|----|
 | `cor_diff` | Feature pairs (`feature_1`, `feature_2`), correlations `r1`/`r2`, counts `n1`/`n2`, and differential-correlation `p`/`q`, sorted by increasing `q`. `r1`/`n1` and `r2`/`n2` refer to group 1 and group 2, respectively. |
-| `disco` | Columns `Feature`, `Pairs`, `DISCO_score`, `DISCO_p`, and `DISCO_q`, in that order, sorted by decreasing `DISCO_score`. |
+| `disco` | Feature-level scores and p- and q-values, sorted by decreasing `DISCO_score`. Empirical mode appends `null_discovery_percentage`. |
 | `selected_threshold` | Selected empirical threshold or supplied fixed threshold. |
 | `global_test` | Global p-value, cutoff, signal decision, permutation counts, and selected threshold. |
 | `threshold_summary` | Real/null discovery percentages, null SD, floored percentages, and ratios across thresholds. |
@@ -525,7 +530,7 @@ if (is.null(single)) {
 
 ### DISCO results
 
-Package versions: DISCO 1.0.0 and curatedMetagenomicData 3.14.0. The
+Package versions: DISCO 1.0.0 and curatedMetagenomicData 3.22.0. The
 saved analysis excluded **19** samples with incomplete covariates.
 
 | control | T2D | retained_taxa |

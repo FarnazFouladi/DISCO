@@ -159,7 +159,12 @@ plot <- ggplot2::ggplot() +
 dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
 base_path <- file.path(output_dir, paste0("top", top_n, "_taxa_combined_control_T2D_networks"))
 ggplot2::ggsave(paste0(base_path, ".png"), plot, width = 18, height = 11, dpi = 180, bg = "white")
-ggplot2::ggsave(paste0(base_path, ".pdf"), plot, width = 18, height = 11, bg = "white")
+# Finish the PDF in local temporary storage before copying it to the output folder.
+temporary_pdf <- tempfile(fileext = ".pdf")
+pdf_path <- paste0(base_path, ".pdf")
+ggplot2::ggsave(temporary_pdf, plot, width = 18, height = 11, bg = "white")
+if (!file.copy(temporary_pdf, pdf_path, overwrite = TRUE)) stop("Could not replace PDF: ", pdf_path)
+unlink(temporary_pdf)
 utils::write.csv(nodes, file.path(output_dir, "network_nodes.csv"), row.names = FALSE)
 utils::write.csv(edges, file.path(output_dir, "network_edges.csv"), row.names = FALSE)
 utils::write.csv(top[, setdiff(names(top), "panel")], file.path(output_dir, "selected_taxa.csv"), row.names = FALSE)

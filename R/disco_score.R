@@ -55,8 +55,12 @@
 #'   not depend on worker count. Workers are stopped on completion or error.
 #'
 #' @return The `disco` table contains `Feature`, `Pairs`, `DISCO_score`,
-#'   `DISCO_p`, and `DISCO_q`, ordered by decreasing `DISCO_score`. The
-#'   `cor_diff` table identifies pairs using `feature_1` and `feature_2`.
+#'   `DISCO_p`, and `DISCO_q`, ordered by decreasing `DISCO_score`.
+#'   Empirical mode appends `null_discovery_percentage`, the percentage of
+#'   all requested permutations with feature q < `q_value` at the selected
+#'   threshold. Untested permutations count toward the denominator.
+#'   This diagnostic column is omitted in fixed mode. The `cor_diff` table
+#'   identifies pairs using `feature_1` and `feature_2`.
 #'   Tabular files are exported as CSV (`.csv`) files.
 #'   A list containing `cor_diff`, `disco`, `selected_threshold`,
 #'   `threshold_summary`, `global_test`, `discovery_plot`, `ratio_plot`,

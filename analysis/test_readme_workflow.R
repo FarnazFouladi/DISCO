@@ -112,17 +112,21 @@ saveRDS(saved_audit, audit_file)
 options(old_options)
 message('Repeated IBD runs replace generated results, preserve inputs, and retain identical numerical results.')
 
-# Verify the maintainer command runs the complete pipeline and stops on failure.
+# Verify the maintainer command runs only the analysis pipeline and stops on failure.
 commands <- list()
 maintainer <- new.env(parent = globalenv())
 maintainer$system2 <- function(command, args) { commands[[length(commands) + 1L]] <<- args; 0L }
 sys.source('analysis/rebuild_readme.R', maintainer)
-stopifnot(length(commands) == 4L, grepl('render_readme.R', commands[[4L]][2], fixed = TRUE))
+stopifnot(identical(vapply(commands, function(args) args[[2L]], character(1L)), shQuote(c(
+  'analysis/ibd_transcriptomics/code/fetch_srp042228_counts.R',
+  'analysis/diabetes_microbiome/code/run_qinj_readme_examples.R',
+  'analysis/ibd_transcriptomics/code/example_ibd_workflow.R'
+))))
 n_commands <- 0L
 maintainer$system2 <- function(command, args) { n_commands <<- n_commands + 1L; 1L }
 error <- tryCatch(sys.source('analysis/rebuild_readme.R', maintainer), error = identity)
 stopifnot(inherits(error, 'error'), n_commands == 1L)
-message('Maintainer pipeline runs in order and stops before rendering after a failure.')
+message('Maintainer analysis runs independently of rendering and stops on failure.')
 
 # Render an isolated README after changing saved counts and significance values.
 fixture <- file.path(work, 'render')
